@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="author" content="Emma Larrue">
+	<title>Contact</title>
+	<link href="style.css" rel="stylesheet" type="text/css">
+	<script>
+	function ValidateEmail(input) {
+		var validRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+		if (input.value.match(validRegex)) {
+			alert("Valid email address!");
+			document.form1.text1.focus();
+			return true;
+		} else {
+			alert("Invalid email address!");
+			document.form1.text1.focus();
+			return false;
+		}
+	}
+
+	function GetCookie(nom) {
+	nom = nom + "=";
+	var liste = document.cookie.split(';');
+	for (var i = 0; i < liste.length; i++) {
+	var c = liste[i];
+	while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+	if (c.indexOf(nom) == 0) return c.substring(nom.length, c.length);
+	}
+	return null;
+	}
+
+	function ChooseAnimal() {
+		if (document.qcm1.animal[0].checked) {
+			document.cookie = "animal=cats";
+		} else {
+			document.cookie = "animal=dogs";
+		}
+		DisplayAnswers();
+	}
+
+	function ChooseJob() {
+		if (document.qcm1.job[0].checked) {
+			document.cookie = "job=student";
+		} else {
+			document.cookie = "job=worker";
+		}
+		DisplayAnswers();
+	}
+
+	function DisplayAnswers() {
+		let animal = GetCookie("animal");
+		let job = GetCookie("job");
+		let cats = document.getElementById("cats");
+		let dogs = document.getElementById("dogs");
+		let student = document.getElementById("student");
+		let worker = document.getElementById("worker");
+
+		if (animal == "cats") {
+			cats.style.display = "block";
+			dogs.style.display = "none";
+		}
+		if (animal == "dogs") {
+			cats.style.display = "none";
+			dogs.style.display = "block";
+		}
+		if (job == "student") {
+			student.style.display = "block";
+			worker.style.display = "none";
+		}
+		if (job == "worker") {
+			student.style.display = "none";
+			worker.style.display = "block";
+		}
+	}
+	</script>
+</head>
+<body onload="DisplayAnswers()" bgcolor=#6D071A text=#FFFFFF link=#FFD700 vlink=#FFD700>
+	<script src="menu.js"></script>
+
+	<h1>Contact</h1>
+	<p>Want to get in touch? Input your email address below and answer these few questions ! </p>
+
+	<div class="mail">
+		<h2>Input an email address</h2>
+		<form name="form1" action="#">
+			<ul>
+				<li><input type="text" name="text1" /></li>
+				<li>&nbsp;</li>
+				<li class="validate">
+					<input
+						type="submit"
+						name="validate"
+						value="Validate"
+						onclick="ValidateEmail(document.form1.text1)"
+					/>
+				</li>
+			</ul>
+		</form>
+	</div>
+
+	<form name="qcm1">
+		<p><b>Question 1:</b> what is your favorite animal?<BR>
+		<input type=radio name="animal" onclick="ChooseAnimal()">Cats</input>
+		<input type=radio name="animal" onclick="ChooseAnimal()">Dogs</input></p>
+
+		<p><b>Question 2:</b> are you a student or a worker?<BR>
+		<input type=radio name="job" onclick="ChooseJob()">Student</input>
+		<input type=radio name="job" onclick="ChooseJob()">Worker</input></p>
+	</form>
+
+	<h2>What you told me</h2>
+	<div id="cats" class="hidden"><p>You prefer cats!</p></div>
+	<div id="dogs" class="hidden"><p>You prefer dogs!</p></div>
+	<div id="student" class="hidden"><p>You are a student.</p></div>
+	<div id="worker" class="hidden"><p>You are a worker.</p></div>
+
+	<script src="footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+html, body {
+margin: 0;
+padding: 0;
+}
+body {
+background-color: white;
+font-family: Arial, sans-serif;
+font-size: 100%;
+box-sizing: border-box;
+padding-bottom: 4em;
+}
+h1 {
+font-size: 200%;
+color: white;
+background-color: maroon;
+text-align: center;
+}
+h2 {
+font-size: 150%;
+color: maroon;
+padding-left: 15px;
+}
+p,ul,li,td {
+color: black;
+text-align: justify;
+}
+a:link {
+color: #8B1A2E;
+text-decoration: underline;
+}
+a:visited {
+color: #8B1A2E;
+}
+header {
+background-color: maroon;
+color: white;
+padding: 1em;
+text-align: center;
+}
+nav {
+display: flex;
+justify-content: space-around;
+background-color: maroon;
+padding: 0.5em;
+}
+nav a {
+text-decoration: none;
+color: white;
+padding: 0.5em 1em;
+border-radius: 4px;
+transition: background-color 0.3s;
+}
+nav a:link, nav a:visited {
+color: white;
+text-decoration: none;
+}
+nav a:hover {
+background-color: #777;
+}
+@media only screen and (max-width: 600px) {
+nav {
+flex-direction: column;
+align-items: center;
+}
+nav a {
+margin: 0.5em 0;
+}
+}
+section {
+padding: 2em;
+}
+footer {
+background-color: #333;
+color: white;
+text-align: center;
+padding: 1em;
+position: fixed;
+bottom: 0;
+width: 100%;
+}
+.hidden {display:none;}
